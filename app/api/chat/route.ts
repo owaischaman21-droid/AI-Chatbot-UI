@@ -1,3 +1,4 @@
+﻿import { google } from "@ai-sdk/google"
 import {
   convertToModelMessages,
   createUIMessageStreamResponse,
@@ -51,9 +52,8 @@ export async function POST(req: Request) {
   }
 
   const result = streamText({
-    model: modelId,
+    model: google("gemini-3.5-flash-lite"),
     messages: await convertToModelMessages(messages),
-    tools,
     stopWhen: isStepCount(5),
     maxOutputTokens: MAX_OUTPUT_TOKENS,
     abortSignal: req.signal,
@@ -93,7 +93,10 @@ export async function POST(req: Request) {
           reasoningDurations: { [start.index]: Date.now() - start.time },
         }
       },
-      onError: () => "Something went wrong. Please try again.",
+            onError: () => "Something went wrong. Please try again.",
     }),
   })
 }
+
+
+
